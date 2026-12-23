@@ -1,39 +1,48 @@
-/* CSS Document */
-ul {
-	list-style-type: none;
+/* Nav bar: row of beveled buttons that press in on click */
+#header {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
 	margin: 0;
-	padding: 0;
-	overflow: hidden;
-	background-color: #F7E1D7;
+	padding: 6px;
+	list-style: none;
+	background: #D8CBBB;
+	border-bottom: 2px solid var(--bevel-dark, #5E503F);
 	position: -webkit-sticky;
 	position: sticky;
 	top: 0;
-	width: 100%;
+	z-index: 10;
+	box-shadow: 0 4px 10px rgba(10, 9, 8, .18);
 }
-
 #header li {
-  float: left;
+	margin: 0;
 }
-
-#projects li {
-	float: left;
-	width: 100%;
-	margin-bottom: 20px;
-	margin-top: 0px;
+#header li a {
+	display: block;
+	padding: 6px 14px;
+	color: #22333B;
+	font: bold 13px/1.4 Verdana, Geneva, Tahoma, sans-serif;
+	text-align: center;
+	text-decoration: none;
+	background: #EAE0D5;
+	border: 2px solid;
+	border-color: #FFF8F0 #5E503F #5E503F #FFF8F0;
+	box-shadow: 2px 2px 0 rgba(10, 9, 8, .25);
+	transition: transform .12s ease-out, box-shadow .12s ease-out, background-color .15s;
 }
-
-li a {
-    display: block;
-    color: #5E503F;
-    text-align: center;
-    padding: 14px 16px;
-    text-decoration: none;
-    font-family: Helvetica;
+#header li a:hover {
+	color: #22333B;
+	background-color: #F6EFE7;
+	transform: translateY(-2px);
+	box-shadow: 3px 5px 0 rgba(10, 9, 8, .25);
 }
-
-/* Change the link color to #111 (black) on hover */
-li a:hover {
-	color: #EAE0D5;
-	background-color: #4A5759;
+#header li a:active {
+	background-color: #D8CBBB;
+	border-color: #5E503F #FFF8F0 #FFF8F0 #5E503F;
+	transform: translate(2px, 2px);
+	box-shadow: none;
 }
-
+#header li a:focus-visible {
+	outline: 2px dotted #22333B;
+	outline-offset: 2px;
+}
